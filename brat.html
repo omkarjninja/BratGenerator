@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brat Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://c.webfontfree.com/c.js?f=CompactaBT-Black" type="text/javascript"></script>
+    <style>
+         @import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap');
+        
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            /* background: #000; */
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px;
+            /* background: #000; */
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #8ACE00;
+        }
+        
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            gap: 30px;
+        }
+        
+        .generator-section {
+            /* background: #111; */
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .preview-container {
+            margin-bottom: 30px;
+        }
+        
+        .brat-preview {
+            width: 300px;
+            height: 300px;
+            /* background: #8ACE00; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 10px;
+            position: relative;
+            /* overflow: hidden; */
+        }
+        
+        .brat-text {
+            font-family: Arial, sans-serif;
+            /* font-family: 'CompactaBT-Black', sans-serif; */
+            font-weight: bold;
+            font-size: 48px;
+            color: black;
+            text-transform: lowercase;
+            text-align: center;
+            line-height: 1;
+            word-wrap: break-word;
+            max-width: 280px;
+            padding: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .input-group label {
+            font-weight: bold;
+            color: #000000;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .text-input {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+        
+        .text-input:focus {
+            outline: 2px solid #8ACE00;
+        }
+        
+        .color-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: left;
+            position: absolute;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            margin-left: 10px;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 100%;
+            border: 3px solid black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        
+        }
+        
+        .color-option.active {
+            border-color: white;
+            transform: scale(1.1);
+        }
+        
+        .color-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .download-btn {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: #7AB800;
+            transform: translateY(-2px);
+        }
+        
+        .screenshot-hint {
+            margin-top: 20px;
+            padding: 15px;
+            /* background: rgba(138, 206, 0, 0.1); */
+            background: #000000;
+            border: 2px dashed transparent;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .brat-preview {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .brat-text {
+                font-size: 36px;
+                /* max-width: 230px; */
+            }
+            
+            .color-controls {
+                gap: 15px;
+            }
+            
+            .color-option {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        .whole{
+            background: #8ACE00;
+        }
+        .container-special {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 15px;
+}
+
+.generator-section-special {
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.preview-container-special {
+    margin-bottom: 15px;
+}
+
+.brat-preview-special {
+    width: 400px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.brat-text-special {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-weight: bold;
+    font-size: 80px;
+    color: red;
+    text-transform: lowercase;
+    text-align: center;
+    line-height: 0.9;
+    word-wrap: break-word;
+    padding: 10px;
+}
+
+.controls-special {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-group-special {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.text-input-special {
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    width: 300px;
+}
+
+.text-input-special:focus {
+    outline: 2px solid #8ACE00;
+}
+
+.download-btn-special {
+    background: #8ACE00;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    height: fit-content;
+}
+
+.download-btn-special:hover {
+    background: #7AB800;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .brat-preview-special {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .brat-text-special {
+        font-size: 60px;
+    }
+    
+    .controls-special {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .text-input-special {
+        width: 250px;
+    }
+}
+    </style>
+</head>
+<body class="whole" id="whole">
+    <div id="whole">
+        <div class="color-controls">
+                        <div class="color-option active" data-color="#8ACE00" style="background: #8ACE00;" onclick="showcontainer()"></div>
+                        <!-- <div class="color-option" data-color="#FF6B9D" style="background: #FF6B9D;"></div> -->
+                        <!-- <div class="color-option" data-color="#4ECDC4" style="background: #4ECDC4;"></div> -->
+                        <!-- <div class="color-option" data-color="#FFE66D" style="background: #FFE66D;"></div> -->
+                        <!-- <div class="color-option" data-color="#FF6B35" style="background: #FF6B35;"></div> -->
+                        <div class="color-option" data-color="#FFFFFF" style="background: #FFFFFF;" onclick="showcontainer()"></div>
+                        <div class="color-option" data-color="#C7CEEA" style="background: #C7CEEA;" onclick="showcontainer()"></div>
+                        <div class="color-option" data-color="#081FAD" style="background: #081FAD;" id="change" onclick="hidecontainer()"></div>
+                    </div>
+    </div>
+    
+    <div class="container" id="container">
+        <div class="generator-section">
+            <div class="preview-container">
+                <div class="brat-preview" id="bratPreview">
+                    <div class="brat-text" id="bratText">brat</div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="input-group">
+                    <label for="textInput" id="somebstext">Enter Your Text</label>
+                    <input 
+                        type="text" 
+                        id="textInput" 
+                        class="text-input" 
+                        placeholder="type your text here..."
+                        value="brat"
+                        
+                    >
+                </div>
+                
+                
+                <button class="download-btn" id="downloadBtn">Download Image</button>
+            </div>
+            
+            <div class="screenshot-hint">
+                💡 Tip: Take a screenshot to save your brat creation! incase width or my logic gets cooked . <div class="tenor-gif-embed" data-postid="7810568014399403739" data-share-method="host" data-aspect-ratio="1.76596" data-width="100%"><a href="https://tenor.com/view/hello-gojo-satoru-gojo-satoru-gif-7810568014399403739">Hello Gojo Satoru GIF</a>from <a href="https://tenor.com/search/hello-gifs">Hello GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            </div>
+            <div class="footer mt-5 text-sm text-center" style="color: red;">
+                © 2025 Omkar Jadhav <em>Inspired by <a href="https://www.bratgenerator.com/" target="_blank">BratGenerator.com</a></em>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-special" id="containerSpecial" style="display: none;">
+    <div class="generator-section-special">
+        <div class="preview-container-special">
+            <div class="brat-preview-special" id="bratPreviewSpecial">
+                <div class="brat-text-special" id="bratTextSpecial">brat</div>
+            </div>
+        </div>
+        
+        <div class="controls-special">
+            <div class="input-group-special">
+                <input 
+                    type="text" 
+                    id="textInputSpecial" 
+                    class="text-input-special" 
+                    placeholder="type your text here..."
+                    value="brat"
+                >
+            </div>
+            
+            <button class="download-btn-special" id="downloadBtnSpecial">Download</button>
+        </div>
+    </div>
+</div>
+    
+    <script>
+        const textInput = document.getElementById('textInput');
+        const bratText = document.getElementById('bratText');
+        const bratPreview = document.getElementById('bratPreview');
+        const Preview = document.getElementById('whole');
+        const colorOptions = document.querySelectorAll('.color-option');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const somebstext = document.getElementById('somebstext');
+        const stylenew = document.getElementById('bratText');
+        const container = document.getElementById('container');
+        const change = document.getElementById('change');
+        
+        // Update text in real-time
+        textInput.addEventListener('input', function() {
+            const text = this.value.toLowerCase() || 'brat';
+            bratText.textContent = text;
+            
+            // Adjust font size based on text length
+            if (text.length > 15) {
+                bratText.style.fontSize = '24px';
+            } else if (text.length > 10) {
+                bratText.style.fontSize = '32px';
+            } else if (text.length > 6) {
+                bratText.style.fontSize = '40px';
+            } else {
+                bratText.style.fontSize = '48px';
+            }
+        });
+        
+        // Color selection
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                colorOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Update background color
+                const color = this.dataset.color;
+                console.log(color);
+
+                bratPreview.style.background = color;
+                Preview.style.background = color;
+                if (color === "#081FAD") {
+    bratText.style.color = "red";
+    bratText.style.fontFamily = "Impact, 'Arial Black', sans-serif"; // More common fonts
+    // bratText.style.fontSize = "50px";
+}else{
+    bratText.style.color = "black";
+    bratText.style.fontFamily = "Arial, sans-serif";
+    
+}
+            });
+        });
+        
+        // Download functionality (simulate)
+        downloadBtn.addEventListener('click', function() {
+            // const color = this.dataset.color;
+            // Create a canvas to generate the image
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = 300;
+            canvas.height = 300;
+            
+            // Fill background
+            const currentColor = document.querySelector('.color-option.active').dataset.color;
+            ctx.fillStyle = currentColor;
+            ctx.fillRect(0, 0, 300, 300);
+            
+            // Draw text with wrapping
+            ctx.fillStyle = 'black';
+            const text = bratText.textContent;
+            const fontSize = parseInt(bratText.style.fontSize) || 48;
+            ctx.font = `bold ${fontSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Text wrapping function
+            function wrapText(context, text, x, y, maxWidth, lineHeight) {
+                const words = text.split(' ');
+                let line = '';
+                const lines = [];
+                
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line + words[n] + ' ';
+                    const metrics = context.measureText(testLine);
+                    const testWidth = metrics.width;
+                    
+                    if (testWidth > maxWidth && n > 0) {
+                        lines.push(line);
+                        line = words[n] + ' ';
+                    } else {
+                        line = testLine;
+                    }
+                }
+                lines.push(line);
+                
+                // Calculate starting Y position to center all lines
+                const totalHeight = lines.length * lineHeight;
+                let startY = y - (totalHeight / 2) + (lineHeight / 2);
+                
+                // Draw each line
+                for (let i = 0; i < lines.length; i++) {
+                    context.fillText(lines[i].trim(), x, startY + (i * lineHeight));
+                }
+            }
+
+            // Use appropriate line height based on font size
+            const lineHeight = fontSize * 1.1;
+            const maxWidth = 280; // Leave some padding
+            
+            if (currentColor === "#081FAD") {
+                    ctx.fillStyle = "red";
+                    ctx.font = "bold 50px Impact, 'Arial Black', sans-serif";
+            }
+
+            wrapText(ctx, text, 150, 150, maxWidth, lineHeight);
+            
+            // Download the image
+            const link = document.createElement('a');
+            link.download = `brat-${text}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+        // Prevent form submission on enter
+        textInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+
+        hidecontainer = () => {
+            container.style.display = "none";
+             document.getElementById('containerSpecial').style.display = 'flex';
+        }
+
+        showcontainer = () => {
+            container.style.display = "flex";
+            document.getElementById('containerSpecial').style.display = 'none';
+        }
+
+        // Special container text input logic
+const textInputSpecial = document.getElementById('textInputSpecial');
+const bratTextSpecial = document.getElementById('bratTextSpecial');
+const bratPreviewSpecial = document.getElementById('bratPreviewSpecial');
+const downloadBtnSpecial = document.getElementById('downloadBtnSpecial');
+
+// Update text in real-time for special container
+textInputSpecial.addEventListener('input', function() {
+    const text = this.value.toLowerCase() || 'brat';
+    bratTextSpecial.textContent = text;
+    
+    // Adjust font size based on text length for full screen display
+    if (text.length > 50) {
+        bratTextSpecial.style.fontSize = '30px';
+    } else if (text.length > 45) {
+        bratTextSpecial.style.fontSize = '45px';
+    } else if (text.length > 40) {
+        bratTextSpecial.style.fontSize = '50px';
+    } else if (text.length > 35) {
+        bratTextSpecial.style.fontSize = '65px';
+    } else if (text.length > 30) {
+        bratTextSpecial.style.fontSize = '80px';
+    } else if (text.length > 25) {
+        bratTextSpecial.style.fontSize = '90px';
+    } else if (text.length > 20) {
+        bratTextSpecial.style.fontSize = '100px';
+    } else if (text.length > 15) {
+        bratTextSpecial.style.fontSize = '120px';
+    } else if (text.length > 10) {
+        bratTextSpecial.style.fontSize = '150px';
+    } else if (text.length > 6) {
+        bratTextSpecial.style.fontSize = '200px';
+    } else if (text.length > 3) {
+        bratTextSpecial.style.fontSize = '260px';
+    } else {
+        bratTextSpecial.style.fontSize = '350px'; // Maximum size for very short text
+    }
+});
+
+// Download functionality for special container
+downloadBtnSpecial.addEventListener('click', function() {
+    // Create a canvas to generate the image (larger size for full screen)
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = 800;  // Larger canvas for full screen effect
+    canvas.height = 600; // Larger canvas for full screen effect
+    
+    // Fill background
+    const currentColor = document.querySelector('.color-option.active').dataset.color;
+    ctx.fillStyle = currentColor;
+    ctx.fillRect(0, 0, 800, 600);
+    
+    // Draw text with wrapping
+    ctx.fillStyle = 'red'; // Red color for special mode
+    const text = bratTextSpecial.textContent;
+    const fontSize = parseInt(bratTextSpecial.style.fontSize) || 150;
+    ctx.font = `bold ${fontSize}px Impact, 'Arial Black', sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    
+    // Text wrapping function for larger canvas
+    function wrapTextSpecial(context, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        const lines = [];
+        
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            const metrics = context.measureText(testLine);
+            const testWidth = metrics.width;
+            
+            if (testWidth > maxWidth && n > 0) {
+                lines.push(line);
+                line = words[n] + ' ';
+            } else {
+                line = testLine;
+            }
+        }
+        lines.push(line);
+        
+        // Calculate starting Y position to center all lines
+        const totalHeight = lines.length * lineHeight;
+        let startY = y - (totalHeight / 2) + (lineHeight / 2);
+        
+        // Draw each line
+        for (let i = 0; i < lines.length; i++) {
+            context.fillText(lines[i].trim(), x, startY + (i * lineHeight));
+        }
+    }
+    
+    // Use appropriate line height based on font size
+    const lineHeight = fontSize * 0.9; // Tighter line height for impact
+    const maxWidth = 750; // Leave some padding for larger canvas
+    
+    wrapTextSpecial(ctx, text, 400, 300, maxWidth, lineHeight); // Center of 800x600 canvas
+    
+    // Download the image
+    const link = document.createElement('a');
+    link.download = `brat-special-${text}.png`;
+    link.href = canvas.toDataURL();
+    link.click();
+});
+
+// Prevent form submission on enter for special input
+textInputSpecial.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+    }
+});
+
+// Sync text between normal and special containers
+textInput.addEventListener('input', function() {
+    textInputSpecial.value = this.value;
+    // Trigger the input event on special container to update display
+    const event = new Event('input');
+    textInputSpecial.dispatchEvent(event);
+});
+
+textInputSpecial.addEventListener('input', function() {
+    textInput.value = this.value;
+    // Trigger the input event on normal container to update display
+    const event = new Event('input');
+    textInput.dispatchEvent(event);
+});
+    </script>
+</body>
+</html>
